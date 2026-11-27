@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kota Magelang - Kota Sejuta Pesona</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: #f8f5ef;
+            color: #263b32;
+        }
+
+        header {
+            background-color: #17382f;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #d8b56d;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d8b56d;
+        }
+
+        .beranda {
+            min-height: 600px;
+            background:
+                linear-gradient(rgba(15, 35, 28, 0.55),
+                rgba(15, 35, 28, 0.65)),
+                url("https://images.unsplash.com/photo-1537996194471-e657df975ab4")
+                center/cover;
+            display: flex;
+            align-items: center;
+            padding: 80px 10%;
+            color: white;
+        }
+
+        .beranda h3 {
+            font-size: 25px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .beranda h1 {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .beranda h2 {
+            font-size: 32px;
+            font-style: italic;
+            color: #e5c27d;
+            margin-bottom: 20px;
+        }
+
+        .beranda p {
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 550px;
+            margin-bottom: 30px;
+        }
+
+        .tombol {
+            display: inline-block;
+            background-color: #d8b56d;
+            color: #17382f;
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .tombol:hover {
+            background-color: white;
+            transform: translateY(-3px);
+        }
+
+        .menu-cepat {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px 8%;
+            background-color: white;
+        }
+
+        .menu-cepat a {
+            text-decoration: none;
+            color: #17382f;
+            font-weight: bold;
+            padding: 15px 25px;
+            border: 1px solid #e2d5bd;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .menu-cepat a:hover {
+            background-color: #17382f;
+            color: white;
+        }
+
+        section {
+            padding: 70px 8%;
+        }
+
+        .judul {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .judul h2 {
+            font-size: 38px;
+            color: #17382f;
+            margin-bottom: 15px;
+        }
+
+        .judul p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        .tentang {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .tentang img {
+            width: 50%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .tentang-teks {
+            flex: 1;
+        }
+
+        .tentang-teks h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .tentang-teks p {
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .informasi {
+            background-color: #eee5d5;
+        }
+
+        .informasi-kartu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .kartu-info {
+            background-color: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .kartu-info h3 {
+            font-size: 24px;
+            color: #a47b3c;
+            margin-bottom: 15px;
+        }
+
+        .kartu-info p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .wisata {
+            background-color: #f8f5ef;
+        }
+
+        .daftar-wisata {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .kartu-wisata {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .kartu-wisata:hover {
+            transform: translateY(-8px);
+        }
+
+        .kartu-wisata img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
+
+        .isi-wisata {
+            padding: 25px;
+        }
+
+        .isi-wisata h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+            color: #17382f;
+        }
+
+        .isi-wisata p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .galeri {
+            background-color: #17382f;
+            color: white;
+        }
+
+        .galeri .judul h2 {
+            color: white;
+        }
+
+        .galeri .judul p {
+            color: #ddd;
+        }
+
+        .foto-galeri {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .foto-galeri img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .foto-galeri img:hover {
+            transform: scale(1.03);
+        }
+
+        .kontak {
+            text-align: center;
+        }
+
+        .kontak p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            background-color: #102820;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        footer p {
+            margin: 8px;
+            color: #ddd;
+        }
+
+        footer span {
+            color: #d8b56d;
+        }
+
+        @media (max-width: 900px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 8px;
+                display: inline-block;
+            }
+
+            .beranda h1 {
+                font-size: 45px;
+            }
+
+            .tentang {
+                flex-direction: column;
+            }
+
+            .tentang img {
+                width: 100%;
+            }
+
+            .informasi-kartu,
+            .daftar-wisata,
+            .foto-galeri {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .beranda h1 {
+                font-size: 38px;
+            }
+
+            .beranda h2 {
+                font-size: 25px;
+            }
+
+            .informasi-kartu,
+            .daftar-wisata,
+            .foto-galeri {
+                grid-template-columns: 1fr;
+            }
+
+            .judul h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">KOTA <span>MAGELANG</span></div>
+
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#profil">Profil</a>
+            <a href="#wisata">Wisata</a>
+            <a href="#galeri">Galeri</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <section class="beranda" id="beranda">
+        <div>
+            <h3>Selamat Datang di</h3>
+            <h1>Kota Magelang</h1>
+            <h2>Kota Sejuta Pesona</h2>
+
+            <p>
+                Jelajahi keindahan Kota Magelang, sebuah kota yang
+                memiliki pesona alam, sejarah, budaya, dan keramahan
+                masyarakat yang menjadikan setiap perjalanan berkesan.
+            </p>
+
+            <a href="#wisata" class="tombol">Jelajahi Magelang</a>
+        </div>
+    </section>
+
+    <div class="menu-cepat">
+        <a href="#profil">Profil Kota</a>
+        <a href="#informasi">Informasi</a>
+        <a href="#wisata">Destinasi Wisata</a>
+        <a href="#galeri">Galeri Foto</a>
+    </div>
+
+    <section id="profil">
+        <div class="tentang">
+            <img
+                src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2"
+                alt="Pemandangan alam Indonesia">
+
+            <div class="tentang-teks">
+                <h2>Tentang Magelang</h2>
+
+                <p>
+                    Kota Magelang merupakan salah satu kota di Provinsi
+                    Jawa Tengah yang dikenal memiliki lingkungan yang
+                    nyaman, udara sejuk, serta pemandangan alam yang indah.
+                </p>
+
+                <p>
+                    Kota ini mempunyai sejarah panjang dan menjadi salah
+                    satu daerah yang memiliki kekayaan budaya serta
+                    peninggalan bersejarah.
+                </p>
+
+                <p>
+                    Magelang juga dikenal sebagai kota yang dekat dengan
+                    berbagai destinasi wisata terkenal, termasuk kawasan
+                    Candi Borobudur.
+                </p>
+
+                <a href="#informasi" class="tombol">Selengkapnya</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="informasi" id="informasi">
+        <div class="judul">
+            <h2>Informasi Kota Magelang</h2>
+            <p>Mengenal lebih dekat Kota Magelang</p>
+        </div>
+
+        <div class="informasi-kartu">
+            <div class="kartu-info">
+                <h3>Lokasi</h3>
+                <p>
+                    Terletak di Provinsi Jawa Tengah, Indonesia.
+                </p>
+            </div>
+
+            <div class="kartu-info">
+                <h3>Sejarah</h3>
+                <p>
+                    Kota yang memiliki sejarah panjang dan
+                    peninggalan budaya yang berharga.
+                </p>
+            </div>
+
+            <div class="kartu-info">
+                <h3>Julukan</h3>
+                <p>
+                    Kota Magelang dikenal sebagai kota yang
+                    nyaman dan memiliki pesona alam.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="wisata" id="wisata">
+        <div class="judul">
+            <h2>Destinasi Wisata</h2>
+            <p>Temukan keindahan wisata di sekitar Magelang</p>
+        </div>
+
+        <div class="daftar-wisata">
+
+            <div class="kartu-wisata">
+                <img
+                    src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd"
+                    alt="Candi Borobudur">
+
+                <div class="isi-wisata">
+                    <h3>Candi Borobudur</h3>
+                    <p>
+                        Candi Buddha yang megah dan menjadi salah satu
+                        warisan budaya bersejarah yang terkenal di dunia.
+                    </p>
+                </div>
+            </div>
+
+            <div class="kartu-wisata">
+                <img
+                    src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+                    alt="Pemandangan pegunungan">
+
+                <div class="isi-wisata">
+                    <h3>Punthuk Setumbu</h3>
+                    <p>
+                        Tempat menikmati panorama alam dan pemandangan
+                        matahari terbit dengan suasana yang menenangkan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="kartu-wisata">
+                <img
+                    src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9"
+                    alt="Air terjun alami">
+
+                <div class="isi-wisata">
+                    <h3>Air Terjun</h3>
+                    <p>
+                        Keindahan air terjun dengan suasana alam yang
+                        asri dan udara segar untuk melepas penat.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="galeri" id="galeri">
+        <div class="judul">
+            <h2>Galeri Magelang</h2>
+            <p>Kumpulan keindahan alam dan budaya Magelang</p>
+        </div>
+
+        <div class="foto-galeri">
+            <img
+                src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd"
+                alt="Pemandangan candi">
+
+            <img
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+                alt="Pemandangan pegunungan">
+
+            <img
+                src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9"
+                alt="Pemandangan air terjun">
+
+            <img
+                src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2"
+                alt="Pemandangan alam">
+
+            <img
+                src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+                alt="Pemandangan wisata">
+
+            <img
+                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e"
+                alt="Pemandangan danau">
+        </div>
+    </section>
+
+    <section class="kontak" id="kontak">
+        <div class="judul">
+            <h2>Jelajahi Kota Magelang</h2>
+            <p>
+                Mari mengenal lebih jauh keindahan, sejarah,
+                dan budaya Kota Magelang.
+            </p>
+        </div>
+
+        <a href="#beranda" class="tombol">Kembali ke Beranda</a>
+    </section>
+
+    <footer>
+        <h2>KOTA <span>MAGELANG</span></h2>
+
+        <p>Kota Sejuta Pesona</p>
+
+        <p>
+            Website Portofolio Kota Magelang
+        </p>
+
+        <p>
+            &copy; 2026 Kota Magelang. Dibuat untuk tugas sekolah.
+        </p>
+    </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Sejauh ini, apakah percakapan ini bermanfaat?
